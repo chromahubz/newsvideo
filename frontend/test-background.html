@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Background Generation Test</title>
+  <style>
+    body { font-family: Arial; max-width: 1000px; margin: 20px auto; padding: 20px; }
+    .section { margin: 20px 0; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+    button { padding: 10px 20px; margin: 5px; cursor: pointer; font-size: 16px; }
+    canvas { border: 2px solid #333; margin: 10px 0; }
+    pre { background: #f5f5f5; padding: 10px; overflow-x: auto; }
+    .success { color: green; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <h1>🎨 Background Generation Test</h1>
+
+  <div class="section">
+    <h2>Step 1: Check if StylePresets is loaded</h2>
+    <div id="check-stylepresets"></div>
+  </div>
+
+  <div class="section">
+    <h2>Step 2: Test Gradient Generation</h2>
+    <button onclick="testGradient()">Generate Gradient (Dynamic Theme)</button>
+    <div id="gradient-result"></div>
+    <canvas id="gradient-canvas" width="400" height="200"></canvas>
+  </div>
+
+  <div class="section">
+    <h2>Step 3: Test Texture Generation</h2>
+    <button onclick="testTexture()">Generate Texture (Professional Theme)</button>
+    <div id="texture-result"></div>
+    <canvas id="texture-canvas" width="400" height="200"></canvas>
+  </div>
+
+  <div class="section">
+    <h2>Step 4: Test Preset Colors</h2>
+    <select id="theme-test">
+      <option value="professional">Professional</option>
+      <option value="dynamic">Dynamic</option>
+      <option value="cinematic">Cinematic</option>
+      <option value="minimal">Minimal</option>
+    </select>
+    <button onclick="showPresetColors()">Show Colors</button>
+    <div id="preset-colors"></div>
+  </div>
+
+  <script src="lib/stylePresets.js"></script>
+
+  <script>
+    // Check if StylePresets loaded
+    const checkDiv = document.getElementById('check-stylepresets');
+    if (typeof StylePresets !== 'undefined') {
+      checkDiv.innerHTML = '<p class="success">✅ StylePresets loaded successfully!</p>' +
+        '<p>Available themes: ' + Object.keys(StylePresets.themes).join(', ') + '</p>' +
+        '<p>Available backgrounds: ' + Object.keys(StylePresets.backgroundTypes).join(', ') + '</p>';
+    } else {
+      checkDiv.innerHTML = '<p class="error">❌ StylePresets NOT loaded!</p>';
+    }
+
+    // Test gradient generation
+    function testGradient() {
+      const resultDiv = document.getElementById('gradient-result');
+      const canvas = document.getElementById('gradient-canvas');
+      const ctx = canvas.getContext('2d');
+
+      try {
+        console.log('Testing gradient generation...');
+
+        // Get dynamic preset
+        const preset = StylePresets.getPreset('dynamic', 'gradient');
+        console.log('Preset retrieved:', preset);
+
+        // Create gradient
+        const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        gradient.addColorStop(0, preset.theme.colors.primary);
+        gradient.addColorStop(1, preset.theme.colors.background);
+
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        resultDiv.innerHTML = '<p class="success">✅ Gradient generated successfully!</p>' +
+          '<pre>Primary: ' + preset.theme.colors.primary + '\n' +
+          'Background: ' + preset.theme.colors.background + '</pre>';
+
+        console.log('✅ Gradient test passed');
+
+      } catch (error) {
+        resultDiv.innerHTML = '<p class="error">❌ Error: ' + error.message + '</p>';
+        console.error('Gradient test failed:', error);
+      }
+    }
+
+    // Test texture generation
+    function testTexture() {
+      const resultDiv = document.getElementById('texture-result');
+      const canvas = document.getElementById('texture-canvas');
+      const ctx = canvas.getContext('2d');
+
+      try {
+        console.log('Testing texture generation...');
+
+        // Get professional preset
+        const preset = StylePresets.getPreset('professional', 'textured');
+        console.log('Preset retrieved:', preset);
+
+        // Fill base color
+        ctx.fillStyle = preset.theme.colors.background;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Add noise
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = imageData.data;
+
+        for (let i = 0; i < data.length; i += 4) {
+          const noise = Math.random() * 40 - 20; // ±20 variation
+          data[i] = Math.max(0, Math.min(255, data[i] + noise));
+          data[i+1] = Math.max(0, Math.min(255, data[i+1] + noise));
+          data[i+2] = Math.max(0, Math.min(255, data[i+2] + noise));
+        }
+
+        ctx.putImageData(imageData, 0, 0);
+
+        resultDiv.innerHTML = '<p class="success">✅ Texture generated successfully!</p>' +
+          '<pre>Base color: ' + preset.theme.colors.background + '</pre>';
+
+        console.log('✅ Texture test passed');
+
+      } catch (error) {
+        resultDiv.innerHTML = '<p class="error">❌ Error: ' + error.message + '</p>';
+        console.error('Texture test failed:', error);
+      }
+    }
+
+    // Show preset colors
+    function showPresetColors() {
+      const theme = document.getElementById('theme-test').value;
+      const resultDiv = document.getElementById('preset-colors');
+
+      try {
+        const preset = StylePresets.getPreset(theme, 'gradient');
+        const colors = preset.theme.colors;
+
+        resultDiv.innerHTML = '<h3>' + preset.theme.name + '</h3>' +
+          '<div style="display: flex; gap: 10px; margin: 10px 0;">' +
+          '<div style="width: 100px; height: 100px; background: ' + colors.primary + '; border: 1px solid #333;"></div>' +
+          '<div style="width: 100px; height: 100px; background: ' + colors.secondary + '; border: 1px solid #333;"></div>' +
+          '<div style="width: 100px; height: 100px; background: ' + colors.background + '; border: 1px solid #333;"></div>' +
+          '</div>' +
+          '<pre>' + JSON.stringify(colors, null, 2) + '</pre>';
+
+      } catch (error) {
+        resultDiv.innerHTML = '<p class="error">❌ Error: ' + error.message + '</p>';
+      }
+    }
+
+    console.log('🧪 Background test page loaded');
+  </script>
+</body>
+</html>

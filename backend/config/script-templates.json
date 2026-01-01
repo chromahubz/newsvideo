@@ -1,0 +1,159 @@
+{
+  "templates": [
+    {
+      "id": "breaking",
+      "name": "Breaking News",
+      "description": "Urgent, fast-paced format for breaking news stories",
+      "duration": 30,
+      "structure": {
+        "hook": {
+          "duration": 3,
+          "description": "Breaking news alert"
+        },
+        "headline": {
+          "duration": 5,
+          "description": "State the main headline"
+        },
+        "context": {
+          "duration": 10,
+          "description": "Essential background"
+        },
+        "keyFacts": {
+          "duration": 8,
+          "description": "3-5 crucial facts"
+        },
+        "impact": {
+          "duration": 4,
+          "description": "Why this matters"
+        }
+      },
+      "tone": "Urgent, serious, authoritative",
+      "targetWordCount": 75,
+      "icon": "alert-triangle"
+    },
+    {
+      "id": "summary",
+      "name": "News Summary",
+      "description": "Cover multiple stories in a concise format",
+      "duration": 60,
+      "structure": {
+        "intro": {
+          "duration": 5,
+          "description": "Opening statement"
+        },
+        "story1": {
+          "duration": 15,
+          "description": "First headline + facts"
+        },
+        "story2": {
+          "duration": 15,
+          "description": "Second headline + facts"
+        },
+        "story3": {
+          "duration": 15,
+          "description": "Third headline + facts"
+        },
+        "outro": {
+          "duration": 10,
+          "description": "Closing statement"
+        }
+      },
+      "tone": "Professional, balanced, informative",
+      "targetWordCount": 150,
+      "icon": "list"
+    },
+    {
+      "id": "investigative",
+      "name": "Investigative Report",
+      "description": "In-depth analysis of complex news stories",
+      "duration": 90,
+      "structure": {
+        "question": {
+          "duration": 5,
+          "description": "Pose central question"
+        },
+        "background": {
+          "duration": 20,
+          "description": "Context and importance"
+        },
+        "evidence": {
+          "duration": 30,
+          "description": "Key findings and facts"
+        },
+        "analysis": {
+          "duration": 20,
+          "description": "Expert insights"
+        },
+        "conclusion": {
+          "duration": 15,
+          "description": "What we know/don't know"
+        }
+      },
+      "tone": "Thoughtful, analytical, balanced",
+      "targetWordCount": 225,
+      "icon": "search"
+    },
+    {
+      "id": "interview",
+      "name": "Interview Segment",
+      "description": "Q&A format with newsmakers",
+      "duration": 60,
+      "structure": {
+        "intro": {
+          "duration": 10,
+          "description": "Introduce guest and topic"
+        },
+        "question1": {
+          "duration": 15,
+          "description": "First question"
+        },
+        "question2": {
+          "duration": 15,
+          "description": "Second question"
+        },
+        "question3": {
+          "duration": 15,
+          "description": "Third question"
+        },
+        "outro": {
+          "duration": 5,
+          "description": "Thank guest and wrap up"
+        }
+      },
+      "tone": "Conversational, probing, respectful",
+      "targetWordCount": 150,
+      "icon": "message-circle"
+    },
+    {
+      "id": "feature",
+      "name": "Feature Story",
+      "description": "Human interest or lifestyle news",
+      "duration": 90,
+      "structure": {
+        "hook": {
+          "duration": 10,
+          "description": "Engaging opening"
+        },
+        "introduction": {
+          "duration": 15,
+          "description": "Introduce subject/topic"
+        },
+        "development": {
+          "duration": 40,
+          "description": "Tell the story"
+        },
+        "perspective": {
+          "duration": 15,
+          "description": "Expert or personal view"
+        },
+        "conclusion": {
+          "duration": 10,
+          "description": "Takeaway message"
+        }
+      },
+      "tone": "Warm, engaging, narrative",
+      "targetWordCount": 225,
+      "icon": "star"
+    }
+  ]
+}

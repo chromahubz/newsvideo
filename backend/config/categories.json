@@ -1,0 +1,60 @@
+{
+  "categories": [
+    {
+      "id": "politics",
+      "name": "Politics",
+      "keywords": ["election", "government", "policy", "senate", "congress", "president", "vote", "legislation", "political"],
+      "color": "#DC2626",
+      "icon": "government"
+    },
+    {
+      "id": "world",
+      "name": "World",
+      "keywords": ["international", "conflict", "diplomacy", "foreign", "global", "country", "nation", "world"],
+      "color": "#2563EB",
+      "icon": "globe"
+    },
+    {
+      "id": "tech",
+      "name": "Technology",
+      "keywords": ["technology", "ai", "innovation", "startup", "software", "hardware", "cyber", "digital", "tech"],
+      "color": "#7C3AED",
+      "icon": "cpu"
+    },
+    {
+      "id": "health",
+      "name": "Health",
+      "keywords": ["medical", "pandemic", "healthcare", "disease", "hospital", "vaccine", "treatment", "health"],
+      "color": "#059669",
+      "icon": "heart-pulse"
+    },
+    {
+      "id": "economy",
+      "name": "Economy",
+      "keywords": ["market", "stocks", "inflation", "gdp", "economy", "financial", "business", "trade", "recession"],
+      "color": "#EA580C",
+      "icon": "trending-up"
+    },
+    {
+      "id": "science",
+      "name": "Science",
+      "keywords": ["research", "discovery", "study", "scientist", "experiment", "breakthrough", "science"],
+      "color": "#0891B2",
+      "icon": "flask"
+    },
+    {
+      "id": "climate",
+      "name": "Climate",
+      "keywords": ["environment", "climate change", "sustainability", "emissions", "renewable", "pollution", "global warming"],
+      "color": "#16A34A",
+      "icon": "leaf"
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "keywords": [],
+      "color": "#6B7280",
+      "icon": "newspaper"
+    }
+  ]
+}

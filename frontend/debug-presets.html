@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Preset Debug Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .test-section {
+      margin: 20px 0;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    .preview-box {
+      width: 100px;
+      height: 100px;
+      border: 2px solid #333;
+      margin: 10px 0;
+    }
+    select {
+      padding: 8px;
+      font-size: 16px;
+      margin: 5px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 5px;
+      cursor: pointer;
+    }
+    pre {
+      background: #f5f5f5;
+      padding: 10px;
+      border-radius: 4px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔍 Style Preset Debug Test</h1>
+
+  <div class="test-section">
+    <h2>1. Check if StylePresets is loaded</h2>
+    <div id="test-stylepresets"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>2. Check if StylePresetUI class is loaded</h2>
+    <div id="test-stylepresetui-class"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>3. Test Theme Selection</h2>
+    <label>Theme:</label>
+    <select id="style-theme">
+      <option value="professional">Professional</option>
+      <option value="dynamic">Dynamic</option>
+      <option value="cinematic">Cinematic</option>
+      <option value="minimal">Minimal</option>
+    </select>
+
+    <label>Background:</label>
+    <select id="style-background">
+      <option value="gradient">Gradient</option>
+      <option value="textured">Textured</option>
+      <option value="themed">Themed</option>
+      <option value="blurred_news">Blurred News</option>
+    </select>
+
+    <h3>Preview:</h3>
+    <div id="preview-primary" class="preview-box"></div>
+    <div id="preview-secondary" class="preview-box"></div>
+    <div id="preview-background" class="preview-box"></div>
+
+    <h3>Current Preset:</h3>
+    <pre id="current-preset"></pre>
+
+    <button onclick="testGetPresetConfig()">Test getPresetConfig()</button>
+  </div>
+
+  <div class="test-section">
+    <h2>4. Manual Test</h2>
+    <button onclick="manualTest()">Run Manual Test</button>
+    <pre id="manual-test-result"></pre>
+  </div>
+
+  <script src="lib/stylePresets.js"></script>
+  <script src="js/stylePresetUI.js"></script>
+
+  <script>
+    // Test 1: Check StylePresets
+    if (typeof StylePresets !== 'undefined') {
+      document.getElementById('test-stylepresets').innerHTML =
+        '✅ <strong>StylePresets loaded</strong><br>' +
+        'Available themes: ' + Object.keys(StylePresets.themes).join(', ') + '<br>' +
+        'Available backgrounds: ' + Object.keys(StylePresets.backgroundTypes).join(', ');
+    } else {
+      document.getElementById('test-stylepresets').innerHTML =
+        '❌ <strong>StylePresets NOT loaded</strong>';
+    }
+
+    // Test 2: Check StylePresetUI class
+    if (typeof StylePresetUI !== 'undefined') {
+      document.getElementById('test-stylepresetui-class').innerHTML =
+        '✅ <strong>StylePresetUI class loaded</strong>';
+    } else {
+      document.getElementById('test-stylepresetui-class').innerHTML =
+        '❌ <strong>StylePresetUI class NOT loaded</strong>';
+    }
+
+    // Test 3: Update current preset display
+    function updateCurrentPresetDisplay() {
+      if (window.stylePresetUI) {
+        const preset = window.stylePresetUI.currentPreset;
+        document.getElementById('current-preset').textContent =
+          JSON.stringify(preset, null, 2);
+      } else {
+        document.getElementById('current-preset').textContent =
+          'window.stylePresetUI is NOT defined';
+      }
+    }
+
+    // Monitor for stylePresetUI initialization
+    let checkCount = 0;
+    const checkInterval = setInterval(() => {
+      checkCount++;
+      if (window.stylePresetUI) {
+        console.log('✅ window.stylePresetUI is ready!');
+        updateCurrentPresetDisplay();
+        clearInterval(checkInterval);
+      } else if (checkCount > 20) {
+        console.error('❌ window.stylePresetUI never initialized after 2 seconds');
+        clearInterval(checkInterval);
+      }
+    }, 100);
+
+    // Test getPresetConfig
+    function testGetPresetConfig() {
+      if (window.stylePresetUI) {
+        const config = window.stylePresetUI.getPresetConfig();
+        alert('Config returned:\n' + JSON.stringify(config, null, 2));
+      } else {
+        alert('ERROR: window.stylePresetUI is not defined!');
+      }
+    }
+
+    // Manual test
+    function manualTest() {
+      const result = [];
+
+      result.push('=== Manual Test Results ===\n');
+
+      // Check global objects
+      result.push('1. StylePresets: ' + (typeof StylePresets !== 'undefined' ? '✅' : '❌'));
+      result.push('2. StylePresetUI class: ' + (typeof StylePresetUI !== 'undefined' ? '✅' : '❌'));
+      result.push('3. window.stylePresetUI: ' + (typeof window.stylePresetUI !== 'undefined' ? '✅' : '❌'));
+
+      if (window.stylePresetUI) {
+        result.push('\n4. Current preset:');
+        result.push(JSON.stringify(window.stylePresetUI.currentPreset, null, 2));
+
+        result.push('\n5. Testing getPresetConfig():');
+        const config = window.stylePresetUI.getPresetConfig();
+        result.push(JSON.stringify(config, null, 2));
+
+        result.push('\n6. Testing StylePresets.getPreset():');
+        const preset = StylePresets.getPreset(config.theme, config.backgroundType);
+        result.push('Theme: ' + preset.themeKey);
+        result.push('Background: ' + preset.backgroundKey);
+        result.push('Primary color: ' + preset.theme.colors.primary);
+        result.push('Secondary color: ' + preset.theme.colors.secondary);
+      }
+
+      document.getElementById('manual-test-result').textContent = result.join('\n');
+    }
+
+    // Listen for theme changes
+    document.getElementById('style-theme').addEventListener('change', () => {
+      setTimeout(updateCurrentPresetDisplay, 100);
+    });
+
+    document.getElementById('style-background').addEventListener('change', () => {
+      setTimeout(updateCurrentPresetDisplay, 100);
+    });
+  </script>
+</body>
+</html>

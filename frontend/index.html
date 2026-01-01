@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional News Production Pipeline</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="bg-gray-50">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white shadow-lg">
+    <div class="container mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+          <i class="fas fa-broadcast-tower text-3xl"></i>
+          <div>
+            <h1 class="text-2xl font-bold">Professional News Pipeline</h1>
+            <p class="text-blue-200 text-sm">Groq-Powered AI News Production</p>
+          </div>
+        </div>
+        <div class="flex items-center space-x-4">
+          <span id="status-indicator" class="flex items-center space-x-2">
+            <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+            <span class="text-sm">System Online</span>
+          </span>
+          <button class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition">
+            <i class="fas fa-cog mr-2"></i>Settings
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="container mx-auto px-6 py-6">
+
+    <!-- Tab Navigation -->
+    <div class="bg-white rounded-lg shadow-sm mb-6">
+      <div class="border-b border-gray-200">
+        <nav class="flex space-x-1 px-4" id="tab-nav">
+          <button class="tab-btn active" data-tab="news-monitoring">
+            <i class="fas fa-newspaper mr-2"></i>News Monitoring
+          </button>
+          <button class="tab-btn" data-tab="script-studio">
+            <i class="fas fa-file-alt mr-2"></i>Script Studio
+          </button>
+          <button class="tab-btn" data-tab="production">
+            <i class="fas fa-video mr-2"></i>Production
+          </button>
+          <button class="tab-btn" data-tab="transcription">
+            <i class="fas fa-closed-captioning mr-2"></i>Transcription
+          </button>
+          <button class="tab-btn" data-tab="archive">
+            <i class="fas fa-folder mr-2"></i>Archive
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Tab Content -->
+    <div id="tab-content">
+
+      <!-- News Monitoring Tab -->
+      <div id="news-monitoring" class="tab-content active">
+        <div class="grid grid-cols-12 gap-6">
+
+          <!-- Filters Sidebar -->
+          <div class="col-span-3">
+            <div class="bg-white rounded-lg shadow-sm p-4 sticky top-6">
+              <h3 class="font-bold text-lg mb-4">Filters</h3>
+
+              <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Sources</label>
+                <div class="space-y-2">
+                  <label class="flex items-center">
+                    <input type="checkbox" id="source-rss" checked class="mr-2">
+                    <span class="text-sm">RSS Feeds</span>
+                  </label>
+                  <label class="flex items-center">
+                    <input type="checkbox" id="source-reddit" checked class="mr-2">
+                    <span class="text-sm">Reddit</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                <select id="category-filter" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                  <option value="all">All Categories</option>
+                  <option value="politics">Politics</option>
+                  <option value="world">World</option>
+                  <option value="tech">Technology</option>
+                  <option value="health">Health</option>
+                  <option value="economy">Economy</option>
+                  <option value="science">Science</option>
+                  <option value="climate">Climate</option>
+                </select>
+              </div>
+
+              <button id="fetch-news-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg transition">
+                <i class="fas fa-sync mr-2"></i>Fetch Latest News
+              </button>
+
+              <div id="news-stats" class="mt-4 pt-4 border-t border-gray-200 text-sm text-gray-600">
+                <div class="flex justify-between mb-2">
+                  <span>Total Articles:</span>
+                  <span id="total-articles" class="font-bold">0</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Last Updated:</span>
+                  <span id="last-updated" class="font-bold">Never</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- News Grid -->
+          <div class="col-span-9">
+            <div id="loading-indicator" class="hidden">
+              <div class="bg-white rounded-lg shadow-sm p-8 text-center">
+                <i class="fas fa-spinner fa-spin text-4xl text-blue-600 mb-4"></i>
+                <p class="text-gray-600">Fetching latest news...</p>
+              </div>
+            </div>
+
+            <div id="news-grid" class="grid grid-cols-2 gap-4">
+              <!-- News cards will be inserted here -->
+            </div>
+
+            <div id="empty-state" class="bg-white rounded-lg shadow-sm p-12 text-center">
+              <i class="fas fa-newspaper text-6xl text-gray-300 mb-4"></i>
+              <h3 class="text-xl font-bold text-gray-600 mb-2">No News Articles Yet</h3>
+              <p class="text-gray-500 mb-6">Click "Fetch Latest News" to load articles</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Script Studio Tab -->
+      <div id="script-studio" class="tab-content hidden">
+        <div class="grid grid-cols-2 gap-6">
+
+          <!-- Left: Article/Input -->
+          <div class="bg-white rounded-lg shadow-sm p-6">
+            <h3 class="font-bold text-lg mb-4">News Article</h3>
+            <div id="selected-article" class="mb-4">
+              <p class="text-gray-500 text-sm">Select an article from News Monitoring or enter manually below</p>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Headline</label>
+                <input type="text" id="script-headline" class="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                       placeholder="Enter news headline...">
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Summary</label>
+                <textarea id="script-summary" rows="6" class="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                         placeholder="Enter article summary..."></textarea>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Template</label>
+                  <select id="script-template" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                    <option value="breaking">Breaking News (30s)</option>
+                    <option value="summary">News Summary (60s)</option>
+                    <option value="investigative">Investigative (90s)</option>
+                    <option value="interview">Interview (60s)</option>
+                    <option value="feature">Feature Story (90s)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Language</label>
+                  <select id="script-language" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                    <option value="en">English</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="it">Italian</option>
+                    <option value="pt">Portuguese</option>
+                  </select>
+                </div>
+              </div>
+
+              <button id="generate-script-btn" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg transition font-bold mb-3">
+                <i class="fas fa-wand-magic-sparkles mr-2"></i>Generate Script with Groq AI
+              </button>
+
+              <button id="generate-video-btn" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 px-4 rounded-lg transition font-bold">
+                <i class="fas fa-video mr-2"></i>Generate Video with News Images
+              </button>
+              <p class="text-xs text-gray-500 mt-2 text-center">⚠️ First load: 30-60s (FFmpeg download). Rendering: 2-5 min. Chrome/Firefox recommended.</p>
+            </div>
+          </div>
+
+          <!-- Right: Generated Script -->
+          <div class="bg-white rounded-lg shadow-sm p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-lg">Generated Script</h3>
+              <div class="flex space-x-2">
+                <button id="export-teleprompter-btn" class="text-sm bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded transition">
+                  <i class="fas fa-download mr-1"></i>Export
+                </button>
+                <button id="translate-script-btn" class="text-sm bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded transition">
+                  <i class="fas fa-language mr-1"></i>Translate
+                </button>
+              </div>
+            </div>
+
+            <div id="script-output" class="bg-gray-50 rounded-lg p-4 min-h-[400px] font-mono text-sm leading-relaxed">
+              <p class="text-gray-400 italic">Your generated script will appear here...</p>
+            </div>
+
+            <div id="script-stats" class="mt-4 pt-4 border-t border-gray-200 grid grid-cols-3 gap-4 text-sm">
+              <div>
+                <p class="text-gray-600">Word Count</p>
+                <p class="font-bold text-lg" id="script-word-count">0</p>
+              </div>
+              <div>
+                <p class="text-gray-600">Duration</p>
+                <p class="font-bold text-lg" id="script-duration">0s</p>
+              </div>
+              <div>
+                <p class="text-gray-600">Language</p>
+                <p class="font-bold text-lg uppercase" id="script-lang-display">-</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Production Tab -->
+      <div id="production" class="tab-content hidden">
+        <div class="bg-white rounded-lg shadow-sm p-6">
+          <h3 class="font-bold text-xl mb-6">Video Production Settings</h3>
+
+          <!-- STYLE PRESET SELECTOR -->
+          <div class="mb-8 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+            <h4 class="font-bold text-lg mb-4 flex items-center">
+              <i class="fas fa-palette mr-2 text-blue-600"></i>
+              Visual Style Preset
+            </h4>
+
+            <div class="grid grid-cols-2 gap-6 mb-4">
+              <!-- Theme Selector -->
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Theme</label>
+                <select id="style-theme" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:outline-none">
+                  <option value="professional">Professional/Corporate</option>
+                  <option value="dynamic">Dynamic/Modern</option>
+                  <option value="cinematic">Cinematic/Dramatic</option>
+                  <option value="minimal">Minimal/Clean</option>
+                </select>
+                <p id="theme-description" class="text-xs text-gray-500 mt-1">Clean, trustworthy, blue-toned</p>
+              </div>
+
+              <!-- Background Type Selector -->
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Background Style</label>
+                <select id="style-background" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:outline-none">
+                  <option value="gradient">Gradient</option>
+                  <option value="textured">Textured/Noise</option>
+                  <option value="themed">Themed Image</option>
+                  <option value="blurred_news">Blurred News Image</option>
+                </select>
+                <p id="background-description" class="text-xs text-gray-500 mt-1">Smooth color transition</p>
+              </div>
+            </div>
+
+            <!-- Preview + Advanced Button -->
+            <div class="flex items-center justify-between mt-4 p-4 bg-white rounded-lg border border-gray-200">
+              <div class="flex items-center space-x-2">
+                <span class="text-sm text-gray-600">Color Preview:</span>
+                <div id="preview-primary" class="w-8 h-8 rounded border border-gray-300 shadow-sm" style="background-color: #1e3a8a;"></div>
+                <div id="preview-secondary" class="w-8 h-8 rounded border border-gray-300 shadow-sm" style="background-color: #3b82f6;"></div>
+                <div id="preview-background" class="w-16 h-8 rounded border border-gray-300 shadow-sm" style="background-color: #1a1a2e;"></div>
+              </div>
+
+              <button id="advanced-customize-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition flex items-center">
+                <i class="fas fa-sliders-h mr-2"></i>Advanced Customize
+              </button>
+            </div>
+          </div>
+
+          <!-- Advanced Customizer (Hidden by default) -->
+          <div id="advanced-customizer" class="hidden mb-8 p-6 bg-gray-50 rounded-lg border-2 border-gray-300">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="font-bold text-lg">Advanced Color Customization</h4>
+              <button id="close-advanced-btn" class="text-gray-500 hover:text-gray-700 transition">
+                <i class="fas fa-times text-xl"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 mb-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Primary Color</label>
+                <input type="color" id="custom-primary" class="w-full h-10 rounded cursor-pointer border border-gray-300" value="#1e3a8a">
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Secondary Color</label>
+                <input type="color" id="custom-secondary" class="w-full h-10 rounded cursor-pointer border border-gray-300" value="#3b82f6">
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Background Color</label>
+                <input type="color" id="custom-background" class="w-full h-10 rounded cursor-pointer border border-gray-300" value="#1a1a2e">
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Subtitle Text Color</label>
+                <input type="color" id="custom-subtitle-text" class="w-full h-10 rounded cursor-pointer border border-gray-300" value="#ffffff">
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Subtitle Outline Color</label>
+                <input type="color" id="custom-subtitle-outline" class="w-full h-10 rounded cursor-pointer border border-gray-300" value="#000000">
+              </div>
+            </div>
+
+            <div class="flex space-x-2">
+              <button id="save-custom-preset-btn" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition flex items-center">
+                <i class="fas fa-save mr-2"></i>Save Custom Preset
+              </button>
+              <button id="reset-preset-btn" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition flex items-center">
+                <i class="fas fa-undo mr-2"></i>Reset to Default
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-6">
+            <div class="border border-gray-200 rounded-lg p-4">
+              <h4 class="font-bold mb-3">Brand Customization</h4>
+              <div class="space-y-3">
+                <button class="w-full text-left px-3 py-2 bg-gray-100 rounded hover:bg-gray-200 transition">
+                  <i class="fas fa-image mr-2"></i>Upload Logo
+                </button>
+                <button class="w-full text-left px-3 py-2 bg-gray-100 rounded hover:bg-gray-200 transition">
+                  <i class="fas fa-palette mr-2"></i>Color Palette
+                </button>
+                <button class="w-full text-left px-3 py-2 bg-gray-100 rounded hover:bg-gray-200 transition">
+                  <i class="fas fa-text mr-2"></i>Lower Thirds
+                </button>
+              </div>
+            </div>
+
+            <div class="border border-gray-200 rounded-lg p-4">
+              <h4 class="font-bold mb-3">Aspect Ratio</h4>
+              <select id="aspect-ratio-select" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                <option value="9:16">9:16 Vertical (1080x1920) - TikTok/Reels</option>
+                <option value="16:9">16:9 Landscape (1920x1080) - YouTube</option>
+                <option value="1:1">1:1 Square (1080x1080) - Instagram</option>
+                <option value="4:5">4:5 Portrait (1080x1350) - Instagram Feed</option>
+              </select>
+              <p class="text-xs text-gray-500 mt-2">
+                <i class="fas fa-info-circle mr-1"></i>
+                <span id="aspect-ratio-description">Optimized for TikTok, Reels, YouTube Shorts</span>
+              </p>
+            </div>
+
+            <div class="border border-gray-200 rounded-lg p-4">
+              <h4 class="font-bold mb-3">Audio Settings</h4>
+              <div class="space-y-3">
+                <div>
+                  <label class="text-sm text-gray-600">TTS Voice</label>
+                  <select class="w-full px-2 py-1 border border-gray-300 rounded mt-1">
+                    <option>Professional Male</option>
+                    <option>Professional Female</option>
+                    <option>Documentary Style</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-sm text-gray-600">Background Music</label>
+                  <input type="range" min="0" max="100" value="20" class="w-full">
+                  <p class="text-xs text-gray-500 text-right">20%</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transcription Tab -->
+      <div id="transcription" class="tab-content hidden">
+        <div class="bg-white rounded-lg shadow-sm p-6">
+          <h3 class="font-bold text-xl mb-6">Audio/Video Transcription</h3>
+
+          <div class="border-2 border-dashed border-gray-300 rounded-lg p-12 text-center mb-6">
+            <input type="file" id="transcription-file" accept="audio/*,video/*" class="hidden">
+            <label for="transcription-file" class="cursor-pointer">
+              <i class="fas fa-cloud-upload-alt text-6xl text-gray-400 mb-4"></i>
+              <p class="text-lg font-medium text-gray-700">Drop audio/video file here or click to upload</p>
+              <p class="text-sm text-gray-500 mt-2">Supported: MP3, WAV, M4A, MP4, MOV (Max 50MB)</p>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Language</label>
+              <select id="transcribe-language" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                <option value="">Auto-detect</option>
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Output Format</label>
+              <select id="transcribe-format" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                <option value="text">Text Only</option>
+                <option value="srt">SRT Subtitles</option>
+                <option value="vtt">VTT Subtitles</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="transcribe-btn" class="bg-purple-600 hover:bg-purple-700 text-white py-3 px-6 rounded-lg transition font-bold">
+            <i class="fas fa-wand-magic-sparkles mr-2"></i>Transcribe with Groq Whisper
+          </button>
+
+          <div id="transcription-output" class="mt-6 p-4 bg-gray-50 rounded-lg hidden">
+            <h4 class="font-bold mb-2">Transcription Result</h4>
+            <pre class="whitespace-pre-wrap font-mono text-sm"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Archive Tab -->
+      <div id="archive" class="tab-content hidden">
+        <div class="bg-white rounded-lg shadow-sm p-6">
+          <h3 class="font-bold text-xl mb-6">Video Archive & Library</h3>
+          <p class="text-gray-600">Completed videos and project history will appear here once rendering is implemented.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Style Preset System -->
+  <script src="lib/stylePresets.js?v=30sec"></script>
+  <script src="js/stylePresetUI.js?v=30sec"></script>
+
+  <!-- DEBUG: Preset System Test -->
+  <script src="test-init.js?v=30sec"></script>
+
+  <!-- Video Production System -->
+  <script src="lib/newsRenderer-v11.js?v=30sec"></script>
+  <script src="js/videoProducer.js?v=30sec"></script>
+  <script src="js/app.js?v=30sec"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{
+  "supported_languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "nativeName": "English",
+      "ttsVoices": ["en-US-Neural2-D", "en-US-Neural2-F", "en-GB-Neural2-A"],
+      "enabled": true
+    },
+    {
+      "code": "es",
+      "name": "Spanish",
+      "nativeName": "Español",
+      "ttsVoices": ["es-ES-Neural2-A", "es-MX-Neural2-B"],
+      "enabled": true
+    },
+    {
+      "code": "fr",
+      "name": "French",
+      "nativeName": "Français",
+      "ttsVoices": ["fr-FR-Neural2-A", "fr-FR-Neural2-B"],
+      "enabled": true
+    },
+    {
+      "code": "de",
+      "name": "German",
+      "nativeName": "Deutsch",
+      "ttsVoices": ["de-DE-Neural2-B", "de-DE-Neural2-F"],
+      "enabled": true
+    },
+    {
+      "code": "it",
+      "name": "Italian",
+      "nativeName": "Italiano",
+      "ttsVoices": ["it-IT-Neural2-A", "it-IT-Neural2-C"],
+      "enabled": true
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese",
+      "nativeName": "Português",
+      "ttsVoices": ["pt-BR-Neural2-A", "pt-PT-Neural2-B"],
+      "enabled": true
+    },
+    {
+      "code": "zh",
+      "name": "Chinese (Mandarin)",
+      "nativeName": "中文",
+      "ttsVoices": ["cmn-CN-Standard-A", "cmn-TW-Standard-A"],
+      "enabled": false
+    },
+    {
+      "code": "ja",
+      "name": "Japanese",
+      "nativeName": "日本語",
+      "ttsVoices": ["ja-JP-Neural2-B", "ja-JP-Neural2-C"],
+      "enabled": false
+    },
+    {
+      "code": "ar",
+      "name": "Arabic",
+      "nativeName": "العربية",
+      "ttsVoices": ["ar-XA-Standard-A", "ar-XA-Standard-B"],
+      "enabled": false
+    }
+  ]
+}

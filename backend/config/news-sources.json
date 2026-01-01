@@ -1,0 +1,286 @@
+{
+  "rss_feeds": [
+    {
+      "id": "ap-top-news",
+      "name": "AP News - Top Stories",
+      "url": "https://feeds.apnews.com/rss/topnews",
+      "category": "general",
+      "language": "en",
+      "enabled": false
+    },
+    {
+      "id": "ap-world",
+      "name": "AP News - World",
+      "url": "https://feeds.apnews.com/rss/world",
+      "category": "world",
+      "language": "en",
+      "enabled": false
+    },
+    {
+      "id": "reuters-world",
+      "name": "Reuters - World News",
+      "url": "https://news.google.com/rss/search?q=site:reuters.com&hl=en-US&gl=US&ceid=US:en",
+      "category": "world",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "bbc-world",
+      "name": "BBC - World News",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "category": "world",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "bbc-tech",
+      "name": "BBC - Technology",
+      "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+      "category": "tech",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "bbc-business",
+      "name": "BBC - Business",
+      "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "category": "economy",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "bbc-science",
+      "name": "BBC - Science",
+      "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+      "category": "science",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "guardian-world",
+      "name": "The Guardian - World",
+      "url": "https://www.theguardian.com/world/rss",
+      "category": "world",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "guardian-tech",
+      "name": "The Guardian - Technology",
+      "url": "https://www.theguardian.com/technology/rss",
+      "category": "tech",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "npr-news",
+      "name": "NPR - News",
+      "url": "https://feeds.npr.org/1001/rss.xml",
+      "category": "general",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "npr-world",
+      "name": "NPR - World",
+      "url": "https://feeds.npr.org/1004/rss.xml",
+      "category": "world",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "cnn-world",
+      "name": "CNN - World",
+      "url": "http://rss.cnn.com/rss/cnn_world.rss",
+      "category": "world",
+      "language": "en",
+      "enabled": false,
+      "note": "CORS blocks image downloads"
+    },
+    {
+      "id": "cnn-tech",
+      "name": "CNN - Technology",
+      "url": "http://rss.cnn.com/rss/cnn_tech.rss",
+      "category": "tech",
+      "language": "en",
+      "enabled": false,
+      "note": "CORS blocks image downloads"
+    },
+    {
+      "id": "aljazeera-news",
+      "name": "Al Jazeera - News",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "category": "world",
+      "language": "en",
+      "enabled": false,
+      "note": "CORS blocks image downloads"
+    },
+    {
+      "id": "axios-world",
+      "name": "Axios - World",
+      "url": "https://api.axios.com/feed/world",
+      "category": "world",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "politico-news",
+      "name": "Politico - News",
+      "url": "https://www.politico.com/rss/politicopicks.xml",
+      "category": "politics",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "nytimes-world",
+      "name": "New York Times - World",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+      "category": "world",
+      "language": "en",
+      "enabled": false
+    },
+    {
+      "id": "washingtonpost-world",
+      "name": "Washington Post - World",
+      "url": "https://feeds.washingtonpost.com/rss/world",
+      "category": "world",
+      "language": "en",
+      "enabled": false
+    },
+    {
+      "id": "forbes-business",
+      "name": "Forbes - Business",
+      "url": "https://www.forbes.com/business/feed/",
+      "category": "economy",
+      "language": "en",
+      "enabled": false
+    },
+    {
+      "id": "techcrunch",
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com/feed/",
+      "category": "tech",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "theverge-tech",
+      "name": "The Verge - Technology",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "category": "tech",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "wired-tech",
+      "name": "Wired - Technology",
+      "url": "https://www.wired.com/feed/rss",
+      "category": "tech",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "sky-news",
+      "name": "Sky News",
+      "url": "https://feeds.skynews.com/feeds/rss/world.xml",
+      "category": "world",
+      "language": "en",
+      "enabled": false,
+      "note": "CORS blocks image downloads"
+    },
+    {
+      "id": "france24-news",
+      "name": "France 24 - News",
+      "url": "https://www.france24.com/en/rss",
+      "category": "world",
+      "language": "en",
+      "enabled": false,
+      "note": "CORS blocks image downloads"
+    },
+    {
+      "id": "dw-news",
+      "name": "Deutsche Welle - News",
+      "url": "https://rss.dw.com/rdf/rss-en-all",
+      "category": "world",
+      "language": "en",
+      "enabled": false
+    },
+    {
+      "id": "abc-news",
+      "name": "ABC News",
+      "url": "https://abcnews.go.com/abcnews/topstories",
+      "category": "general",
+      "language": "en",
+      "enabled": false,
+      "note": "CORS blocks image downloads"
+    },
+    {
+      "id": "cbsnews-world",
+      "name": "CBS News - World",
+      "url": "https://www.cbsnews.com/latest/rss/world",
+      "category": "world",
+      "language": "en",
+      "enabled": false,
+      "note": "CORS blocks image downloads"
+    },
+    {
+      "id": "economist-world",
+      "name": "The Economist - World",
+      "url": "https://www.economist.com/international/rss.xml",
+      "category": "world",
+      "language": "en",
+      "enabled": false
+    },
+    {
+      "id": "ft-world",
+      "name": "Financial Times - World",
+      "url": "https://www.ft.com/world?format=rss",
+      "category": "economy",
+      "language": "en",
+      "enabled": false
+    },
+    {
+      "id": "axios-tech",
+      "name": "Axios - Technology",
+      "url": "https://api.axios.com/feed/technology",
+      "category": "tech",
+      "language": "en",
+      "enabled": true
+    },
+    {
+      "id": "cnbc-tech",
+      "name": "CNBC - Technology",
+      "url": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+      "category": "tech",
+      "language": "en",
+      "enabled": true
+    }
+  ],
+  "reddit_sources": [
+    {
+      "id": "reddit-news",
+      "subreddit": "news",
+      "name": "r/news",
+      "category": "general",
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "id": "reddit-worldnews",
+      "subreddit": "worldnews",
+      "name": "r/worldnews",
+      "category": "world",
+      "limit": 25,
+      "enabled": true
+    },
+    {
+      "id": "reddit-tech",
+      "subreddit": "technology",
+      "name": "r/technology",
+      "category": "tech",
+      "limit": 15,
+      "enabled": false
+    }
+  ],
+  "custom_sites": []
+}

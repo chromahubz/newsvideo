@@ -1,0 +1,24 @@
+{
+  "name": "professional-news-pipeline",
+  "version": "1.0.0",
+  "description": "Groq-powered professional news video production pipeline for broadcast networks",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["news", "video", "production", "groq", "ai", "broadcast"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@mendable/firecrawl-js": "^4.10.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "groq-sdk": "^0.37.0",
+    "multer": "^2.0.2",
+    "rss-parser": "^3.13.0"
+  }
+}
